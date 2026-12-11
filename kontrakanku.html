@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontrakanku</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f4;--ink:#17302e;--mut:#6b827e;--pri:#1f7a6d;--pri2:#16594f;--soft:#dcece7;--acc:#f2994a;--red:#d9534f}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3{margin:0;line-height:1.2}.mut{color:var(--mut)}button{font-family:inherit}
+.app{display:flex;min-height:100vh}.side{width:250px;background:var(--pri2);color:#fff;padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{font-weight:800;font-size:1.25rem;margin:0 8px 28px;display:flex;gap:10px;align-items:center}.brand i{font-style:normal;background:#fff3;border-radius:12px;padding:6px 8px}
+.side nav{flex:1;display:flex;flex-direction:column;gap:6px}.nav{all:unset;cursor:pointer;padding:11px 14px;border-radius:14px;font-weight:700;color:#d5ebe5;display:flex;gap:12px}
+.nav:hover{background:#ffffff1a}.nav.on{background:#fff;color:var(--pri2)}.me{background:#ffffff1a;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}.me small{color:#bfe0d8}
+.main{flex:1;padding:34px clamp(16px,4vw,46px);max-width:1180px}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:24px}.head h1{font-size:1.9rem;font-weight:800}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:14px;padding:11px 20px;font-weight:700;font-size:.95rem;cursor:pointer;transition:.15s}.btn:hover{background:var(--pri2)}
+.btn.g{background:#fff;color:var(--pri2);border:2px solid var(--soft)}.btn.d{background:#fdeceb;color:var(--red)}.btn.s{padding:6px 14px;font-size:.85rem}.side .btn.g{background:transparent;color:#fff;border-color:#fff5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}
+.stat{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 20px #1f7a6d12}.stat b{display:block;font-size:2.4rem;font-weight:800;line-height:1.1}.stat small{color:var(--mut);font-weight:600}.stat span{font-size:1.4rem;display:block;margin-bottom:8px}
+.stat.g{background:var(--pri);color:#fff}.stat.g small{color:#d5ebe5}.stat.o{background:#fff1e2}
+.panel{background:#fff;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 6px 20px #1f7a6d12}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:12px;background:var(--soft);border-radius:99px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));border-radius:99px;transition:width .6s}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.tools input{flex:1;min-width:200px}.chip{border:2px solid var(--soft);background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--mut)}.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #1f7a6d12;transition:transform .15s}.card:hover{transform:translateY(-3px)}
+.ph{height:180px;background:var(--soft);display:grid;place-items:center;font-size:3rem;position:relative}.ph img{width:100%;height:100%;object-fit:cover}.ph.big{height:100%;min-height:300px}.pos{position:absolute;top:12px;left:12px}
+.cb{padding:16px 18px 18px}.cb p{margin:.25rem 0 .6rem;font-size:.9rem}.acts{display:flex;gap:8px;margin-top:12px}
+.badge{background:#eef2f1;color:var(--mut);padding:3px 12px;border-radius:99px;font-size:.8rem;font-weight:700}.badge.ok{background:#d8f3e4;color:#17734a}.badge.no{background:#fde7d2;color:#b45f12}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:14px}input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid #e1ebe8;border-radius:12px;font:inherit;background:#fbfdfc}input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}.prev{max-width:240px;border-radius:14px;margin-bottom:8px}
+.tbl{overflow-x:auto;padding:8px 14px}table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--mut);font-size:.85rem;padding:12px 10px}td{padding:14px 10px;border-top:1px solid #edf3f1}
+.empty{background:#fff;border:2px dashed #cfe0db;border-radius:18px;padding:34px;text-align:center;color:var(--mut)}
+.ov{position:fixed;inset:0;background:#0b2421aa;display:grid;place-items:center;padding:16px;z-index:20;animation:f .15s}.dlg{background:#fff;border-radius:22px;padding:26px;width:min(560px,100%);max-height:92vh;overflow:auto}.dlg h2{margin-bottom:16px}
+@keyframes f{from{opacity:0}}#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;transition:.3s;z-index:30}#toast.on{transform:translate(-50%,0)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border-radius:24px;overflow:hidden;margin-bottom:22px;box-shadow:0 10px 30px #1f7a6d1a}.info{padding:30px}.info h2{font-size:1.8rem}.info h3{margin:22px 0 6px}
+.facts{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}.facts div{background:var(--soft);border-radius:16px;padding:14px 18px}.facts small{display:block;color:var(--mut);font-weight:600}.facts b{font-size:1.15rem}
+.login{display:grid;grid-template-columns:1.2fr 1fr;min-height:100vh;background:#fff}.art{background:linear-gradient(150deg,var(--pri2),var(--pri) 60%,#3fa38f);color:#fff;display:flex;align-items:center;padding:clamp(28px,6vw,80px)}
+.art h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;margin:10px 0 14px;max-width:14ch}.art p{color:#d5ebe5;max-width:38ch}.chips{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.pill{background:#ffffff26;padding:8px 16px;border-radius:99px}.pill.o{background:var(--acc);color:#3a2000}
+.lg{align-self:center;justify-self:center;width:min(380px,90%);padding:20px 0}.lg h2{font-size:1.7rem}.err{background:#fdeceb;color:var(--red);padding:10px 14px;border-radius:12px;margin-bottom:14px;font-weight:700;font-size:.9rem}code{background:var(--soft);padding:1px 6px;border-radius:6px}
+.quick{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:860px){.app{flex-direction:column}.side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px}.brand{margin:0 10px 0 0}.side nav{flex-direction:row}.me{flex-direction:row;align-items:center}.hero,.login{grid-template-columns:1fr}.ph.big{min-height:220px}.art{padding:40px 24px}}
+</style></head><body><div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='kontrakanku_v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const tgl=d=>d?new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
+let db=null;try{db=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!db)db={seq:10,users:[
+ {id:1,nama:'Administrator',username:'admin',password:'admin123',role:'admin'},
+ {id:2,nama:'Budi Santoso',username:'budi',password:'budi123',role:'penyewa',telepon:'081234567890',unitId:1,tgl:'2026-10-01'}],
+ units:[{id:1,nama:'Kontrakan A1',alamat:'Jl. Melati No. 5, Blok A',harga:1200000,fasilitas:'2 kamar tidur, 1 kamar mandi, dapur, parkir motor',foto:''},
+ {id:2,nama:'Kontrakan A2',alamat:'Jl. Melati No. 7, Blok A',harga:1200000,fasilitas:'2 kamar tidur, 1 kamar mandi, dapur',foto:''},
+ {id:3,nama:'Kontrakan B1',alamat:'Jl. Kenanga No. 2, Blok B',harga:1500000,fasilitas:'3 kamar tidur, 2 kamar mandi, carport',foto:''}]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{toast('Penyimpanan penuh. Pakai foto yang lebih kecil.')}};
+let me=null;try{me=JSON.parse(sessionStorage.getItem('me'))}catch{}
+let page='dashboard',q='',flt='semua',tmpFoto='',loginErr='';
+const occ=id=>db.users.find(u=>u.role==='penyewa'&&u.unitId===id);
+const stat=()=>{const t=db.units.length,i=db.units.filter(k=>occ(k.id)).length;return{t,i,s:t-i,p:db.users.filter(u=>u.role==='penyewa').length}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function modal(h){$('#modal').innerHTML=h?`<div class="ov" onclick="if(event.target===this)modal()"><div class="dlg">${h}</div></div>`:''}
+const img=(k,big)=>k.foto?`<img src="${k.foto}" alt="Foto ${esc(k.nama)}">`:'<span>🏠</span>';
+function go(p){page=p;render()}
+function login(e){e.preventDefault();const f=e.target,u=db.users.find(x=>x.username===f.u.value.trim()&&x.password===f.p.value);
+ if(!u){loginErr='Username atau password belum cocok. Coba lagi ya.';return render()}
+ loginErr='';me={id:u.id};try{sessionStorage.setItem('me',JSON.stringify(me))}catch{}page=u.role==='admin'?'dashboard':'rumah';render()}
+function logout(){me=null;try{sessionStorage.removeItem('me')}catch{}render()}
+function fill(u,p){const f=document.forms[0];f.u.value=u;f.p.value=p}
+function loginView(){const s=stat();return`<div class="login"><div class="art"><div><div class="brand" style="margin-left:0"><i>🏠</i>Kontrakanku</div>
+<h1>Kelola kontrakan jadi lebih tenang.</h1><p>Data penyewa, foto unit, dan sisa unit dalam satu tempat.</p>
+<div class="chips"><span class="pill"><b>${s.t}</b> unit</span><span class="pill o"><b>${s.s}</b> unit tersedia</span></div></div></div>
+<form class="lg" onsubmit="login(event)"><h2>Selamat datang 👋</h2><p class="mut">Masuk untuk melanjutkan.</p>
+${loginErr?`<div class="err">${loginErr}</div>`:''}<label>Username<input name="u" required autofocus></label><label>Password<input name="p" type="password" required></label>
+<button class="btn" style="width:100%">Masuk</button>
+<div class="quick"><span class="mut">Coba cepat:</span><button type="button" class="chip" onclick="fill('admin','admin123')">Admin</button><button type="button" class="chip" onclick="fill('budi','budi123')">Penyewa</button></div></form></div>`}
+function shell(c,adm,u){const m=adm?[['dashboard','🏡','Beranda'],['units','🏘️','Unit kontrakan'],['tenants','👥','Penyewa']]:[['rumah','🏡','Rumah saya']];
+ return`<div class="app"><aside class="side"><div class="brand"><i>🏠</i>Kontrakanku</div><nav>${m.map(x=>`<button class="nav ${page===x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')}</nav>
+<div class="me"><b>${esc(u.nama)}</b><small>${adm?'Admin':'Penyewa'}</small><button class="btn g s" onclick="logout()">Keluar</button></div></aside><main class="main">${c}</main></div>`}
+function dashboard(){const s=stat(),pct=s.t?Math.round(s.i/s.t*100):0,k=db.units.filter(x=>!occ(x.id));
+ return`<div class="head"><div><h1>Halo, Admin 👋</h1><p class="mut">Ringkasan kontrakan kamu hari ini.</p></div><button class="btn" onclick="unitForm()">+ Tambah unit</button></div>
+<section class="stats"><div class="stat"><span>🏘️</span><b>${s.t}</b><small>Jumlah unit</small></div><div class="stat g"><span>🔑</span><b>${s.s}</b><small>Sisa unit tersedia</small></div>
+<div class="stat o"><span>🛋️</span><b>${s.i}</b><small>Unit terisi</small></div><div class="stat"><span>👥</span><b>${s.p}</b><small>Penyewa</small></div></section>
+<div class="panel"><div class="row"><b>Tingkat hunian</b><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+<h2 style="margin:26px 0 14px">Unit yang siap disewa</h2>${k.length?`<div class="grid">${k.map(x=>card(x)).join('')}</div>`:'<div class="empty">Semua unit sedang terisi. Tambah unit baru untuk menerima penyewa lagi.</div>'}`}
+function card(k,adm){const o=occ(k.id);return`<div class="card"><div class="ph">${img(k)}<span class="badge ${o?'no':'ok'} pos">${o?'Terisi':'Tersedia'}</span></div>
+<div class="cb"><h3>${esc(k.nama)}</h3><p class="mut">${esc(k.alamat)}</p>${adm?`<p>${esc(k.fasilitas)}</p>`:''}<div class="row"><b>${rp(k.harga)}/bln</b><small class="mut">${o?'👤 '+esc(o.nama):'Kosong'}</small></div>
+${adm?`<div class="acts"><button class="btn g s" onclick="unitForm(${k.id})">Ubah</button><button class="btn d s" onclick="delUnit(${k.id})">Hapus</button></div>`:''}</div></div>`}
+function unitList(){const l=db.units.filter(k=>(flt==='semua'||(flt==='terisi')===!!occ(k.id))&&(k.nama+k.alamat).toLowerCase().includes(q.toLowerCase()));
+ return l.length?`<div class="grid">${l.map(k=>card(k,1)).join('')}</div>`:'<div class="empty">Tidak ada unit yang cocok. Coba kata kunci atau filter lain.</div>'}
+function units(){const s=stat();return`<div class="head"><div><h1>Unit kontrakan</h1><p class="mut">${s.t} unit · ${s.s} tersedia · ${s.i} terisi</p></div><button class="btn" onclick="unitForm()">+ Tambah unit</button></div>
+<div class="tools"><input placeholder="Cari nama atau alamat unit…" value="${esc(q)}" oninput="q=this.value;$('#ul').innerHTML=unitList()">
+${['semua','tersedia','terisi'].map(f=>`<button class="chip ${flt===f?'on':''}" onclick="flt='${f}';render()">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}</div><div id="ul">${unitList()}</div>`}
+function pickFoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+ c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmpFoto=c.toDataURL('image/jpeg',.75);const p=$('#prev');p.src=tmpFoto;p.hidden=false};im.src=r.result};r.readAsDataURL(f)}
+function unitForm(id){const k=db.units.find(x=>x.id===id)||{};tmpFoto=k.foto||'';
+ modal(`<h2>${id?'Ubah unit':'Tambah unit baru'}</h2><form onsubmit="saveUnit(event,${id||0})"><div class="cols"><label>Nama unit<input name="n" value="${esc(k.nama)}" placeholder="Kontrakan A1" required></label>
+<label>Harga sewa per bulan (Rp)<input name="h" type="number" min="0" value="${esc(k.harga)}" required></label></div><label>Alamat<input name="a" value="${esc(k.alamat)}" required></label>
+<label>Fasilitas<textarea name="f" rows="3" placeholder="2 kamar tidur, 1 kamar mandi, dapur">${esc(k.fasilitas)}</textarea></label>
+<label>Foto unit<input type="file" accept="image/*" onchange="pickFoto(this)"></label><img id="prev" class="prev" src="${tmpFoto}" ${tmpFoto?'':'hidden'} alt="">
+<div class="acts"><button class="btn">Simpan unit</button><button type="button" class="btn g" onclick="modal()">Batal</button></div></form>`)}
+function saveUnit(e,id){e.preventDefault();const f=e.target,d={nama:f.n.value.trim(),alamat:f.a.value.trim(),harga:+f.h.value,fasilitas:f.f.value.trim(),foto:tmpFoto};
+ if(id)Object.assign(db.units.find(x=>x.id===id),d);else db.units.push({id:db.seq++,...d});save();modal();render();toast('Unit berhasil disimpan')}
+function delUnit(id){if(occ(id))return toast('Unit masih ditempati. Pindahkan penyewa dulu.');if(!confirm('Hapus unit ini?'))return;db.units=db.units.filter(x=>x.id!==id);save();render();toast('Unit dihapus')}
+function tenants(){const l=db.users.filter(u=>u.role==='penyewa');return`<div class="head"><div><h1>Penyewa</h1><p class="mut">${l.length} penyewa terdaftar</p></div><button class="btn" onclick="tenantForm()">+ Tambah penyewa</button></div>
+${l.length?`<div class="panel tbl"><table><thead><tr><th>Penyewa</th><th>Telepon</th><th>Unit</th><th>Masuk</th><th></th></tr></thead><tbody>${l.map(p=>{const k=db.units.find(x=>x.id===p.unitId);
+return`<tr><td><b>${esc(p.nama)}</b><br><small class="mut">@${esc(p.username)}</small></td><td>${esc(p.telepon)||'-'}</td><td>${k?`<span class="badge ok">${esc(k.nama)}</span>`:'<span class="badge">Belum ada</span>'}</td><td>${tgl(p.tgl)}</td>
+<td><div class="acts" style="margin:0"><button class="btn g s" onclick="tenantForm(${p.id})">Ubah</button><button class="btn d s" onclick="delTenant(${p.id})">Hapus</button></div></td></tr>`}).join('')}</tbody></table></div>`
+:'<div class="empty">Belum ada penyewa. Tambahkan penyewa agar mereka bisa login dan melihat rumahnya.</div>'}`}
+function tenantForm(id){const p=db.users.find(x=>x.id===id)||{},fr=db.units.filter(k=>!occ(k.id)||k.id===p.unitId);
+ modal(`<h2>${id?'Ubah penyewa':'Tambah penyewa baru'}</h2><form onsubmit="saveTenant(event,${id||0})"><div class="cols"><label>Nama lengkap<input name="n" value="${esc(p.nama)}" required></label><label>No. telepon<input name="t" value="${esc(p.telepon)}"></label>
+<label>Username login<input name="u" value="${esc(p.username)}" required></label><label>Password${id?' (kosongkan jika tidak diubah)':''}<input name="p" type="text" ${id?'':'required'}></label>
+<label>Unit yang disewa<select name="k"><option value="">— Belum ada unit —</option>${fr.map(k=>`<option value="${k.id}" ${k.id===p.unitId?'selected':''}>${esc(k.nama)} · ${rp(k.harga)}</option>`).join('')}</select></label>
+<label>Tanggal masuk<input name="d" type="date" value="${esc(p.tgl)}"></label></div><div class="acts"><button class="btn">Simpan penyewa</button><button type="button" class="btn g" onclick="modal()">Batal</button></div></form>`)}
+function saveTenant(e,id){e.preventDefault();const f=e.target,un=f.u.value.trim();if(db.users.some(x=>x.username===un&&x.id!==id))return toast('Username sudah dipakai.');
+ const d={nama:f.n.value.trim(),telepon:f.t.value.trim(),username:un,unitId:f.k.value?+f.k.value:null,tgl:f.d.value};
+ if(id){const p=db.users.find(x=>x.id===id);Object.assign(p,d);if(f.p.value)p.password=f.p.value}else db.users.push({id:db.seq++,role:'penyewa',password:f.p.value,...d});
+ save();modal();render();toast('Data penyewa disimpan')}
+function delTenant(id){if(!confirm('Hapus penyewa ini? Unitnya akan kembali tersedia.'))return;db.users=db.users.filter(x=>x.id!==id);save();render();toast('Penyewa dihapus')}
+function rumah(u){const k=db.units.find(x=>x.id===u.unitId);
+ return`<div class="head"><div><h1>Hai, ${esc(u.nama)} 👋</h1><p class="mut">Ini informasi rumah yang kamu sewa.</p></div></div>
+${k?`<div class="hero"><div class="ph big">${img(k)}</div><div class="info"><h2>${esc(k.nama)}</h2><p class="mut">📍 ${esc(k.alamat)}</p>
+<div class="facts"><div><small>Sewa per bulan</small><b>${rp(k.harga)}</b></div><div><small>Mulai menempati</small><b>${tgl(u.tgl)}</b></div></div>
+<h3>Fasilitas</h3><p>${esc(k.fasilitas)||'Belum ada keterangan fasilitas.'}</p></div></div>`:'<div class="empty">Kamu belum ditempatkan di unit mana pun. Hubungi admin ya.</div>'}
+<div class="panel"><b>Data akun</b><p class="mut" style="margin:6px 0 0">Username: ${esc(u.username)} · Telepon: ${esc(u.telepon)||'-'}</p></div>`}
+function render(){const a=$('#app');if(!me)return a.innerHTML=loginView();const u=db.users.find(x=>x.id===me.id);if(!u)return logout();
+ const adm=u.role==='admin';if(adm&&page==='rumah')page='dashboard';if(!adm)page='rumah';
+ a.innerHTML=shell({dashboard,units,tenants}[page]?.()||rumah(u),adm,u)}
+render();
+</script></body></html>
