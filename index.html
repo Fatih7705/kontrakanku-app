@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontrakanku — Sistem Informasi Sewa Hunian</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    header {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 20px 24px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 14px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .notice {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #047857;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width: 960px; margin: 0 auto;">
+      <h1>Kontrakanku</h1>
+      <p>Sistem Informasi Manajemen &amp; Penyewaan Unit Kontrakan</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <span class="badge">Pratinjau Antarmuka</span>
+      <h2>Tentang Aplikasi</h2>
+      <p>
+        <strong>Kontrakanku</strong> membantu pengelolaan unit sewa, data penyewa,
+        dan pencatatan pembayaran sewa bulanan. Halaman ini merupakan versi pratinjau
+        statis di GitHub Pages (fitur autentikasi PHP dan database MySQL berjalan pada
+        lingkungan server PHP).
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Simulasi Masuk Akun</h2>
+        <form id="demoLoginForm">
+          <label for="role">Peran Pengguna</label>
+          <select id="role">
+            <option value="admin">Pengelola (Admin)</option>
+            <option value="penyewa">Penyewa</option>
+          </select>
+
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="contoh: admin_kontrakan" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" required />
+
+          <button type="submit">Uji Tampilan Login</button>
+          <div id="loginResult" class="status-msg"></div>
+        </form>
+        <p class="notice">
+          Catatan: Ini hanya pratinjau tampilan di GitHub Pages, tidak memproses data ke database.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Contoh Status Unit</h2>
+        <p><strong>Unit A-01:</strong> Terisi — Penyewa Aktif</p>
+        <p><strong>Unit A-02:</strong> Tersedia — Siap Huni</p>
+        <p><strong>Unit A-03:</strong> Terisi — Menunggu Konfirmasi</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('demoLoginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const role = document.getElementById('role').value;
+      const user = document.getElementById('username').value.trim();
+      const labelRole = role === 'admin' ? 'Pengelola (Admin)' : 'Penyewa';
+      document.getElementById('loginResult').textContent =
+        'Pratinjau berhasil untuk "' + user + '" sebagai ' + labelRole + '.';
+    });
+  </script>
+</body>
+</html>
